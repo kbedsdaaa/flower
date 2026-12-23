@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>매일 향기와 함께</title>
+  <meta name="description" content="장미, 후리지아, 국화, 안개꽃을 만나는 꽃 쇼핑몰 매일 향기와 함께">
+  <link rel="icon" href="img/product-3.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 바로가기</a>
+
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="logo" href="#/">매일 향기와 함께</a>
+      <form class="search" id="searchForm" role="search">
+        <label class="sr" for="searchInput">상품 검색</label>
+        <input id="searchInput" type="search" placeholder="꽃 이름으로 찾기" autocomplete="off">
+        <button type="submit">검색</button>
+      </form>
+      <!-- 로그인 상태에 따라 script.js 가 채웁니다 -->
+      <div class="user-menu" id="userMenu"></div>
+    </div>
+    <nav class="nav" aria-label="꽃 분류">
+      <!-- 분류 메뉴도 script.js 의 CATEGORIES 로 만듭니다 -->
+      <ul class="wrap nav-list" id="navList"></ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ========== 첫 화면 ========== -->
+    <section class="page" id="page-home" hidden>
+      <h1 class="sr">매일 향기와 함께</h1>
+      <div class="hero" id="hero" role="group" aria-roledescription="슬라이드" aria-label="꽃 소개">
+        <article class="slide is-active">
+          <img src="img/hero-1.jpg" alt="빨강, 분홍, 크림색 장미가 모여 핀 모습" width="1800" height="900">
+          <div class="slide-text">
+            <h2>마음을 전하는<br>장미</h2>
+            <p>한 송이씩 겹겹이 채운 꽃다발</p>
+            <a class="btn btn-main" href="#/products?category=장미">장미 보기</a>
+          </div>
+        </article>
+        <article class="slide">
+          <img src="img/hero-2.jpg" alt="노랑과 흰색 후리지아가 줄기 끝에 핀 모습" width="1800" height="900">
+          <div class="slide-text">
+            <h2>방 안에 퍼지는<br>후리지아 향기</h2>
+            <p>달콤한 향으로 여는 하루</p>
+            <a class="btn btn-main" href="#/products?category=후리지아">후리지아 보기</a>
+          </div>
+        </article>
+        <article class="slide">
+          <img src="img/hero-3.jpg" alt="노랑, 분홍, 흰색 국화가 활짝 핀 모습" width="1800" height="900">
+          <div class="slide-text">
+            <h2>오래 곁에 두는<br>국화</h2>
+            <p>화분으로도 꽃다발로도 좋은 꽃</p>
+            <a class="btn btn-main" href="#/products?category=국화">국화 보기</a>
+          </div>
+        </article>
+        <article class="slide">
+          <img src="img/hero-4.jpg" alt="흰색과 연분홍 안개꽃이 풍성하게 핀 모습" width="1800" height="900">
+          <div class="slide-text">
+            <h2>구름처럼 가벼운<br>안개꽃</h2>
+            <p>어디에 두어도 잘 어울리는 꽃</p>
+            <a class="btn btn-main" href="#/products?category=안개꽃">안개꽃 보기</a>
+          </div>
+        </article>
+        <div class="hero-control">
+          <button type="button" id="heroPrev" aria-label="이전 사진">‹</button>
+          <span id="heroCount" aria-hidden="true">1 / 4</span>
+          <button type="button" id="heroNext" aria-label="다음 사진">›</button>
+          <button type="button" id="heroPause" class="hero-pause">멈춤</button>
+        </div>
+      </div>
+
+      <div class="wrap block">
+        <div class="block-head">
+          <h2>모든 꽃</h2>
+          <a href="#/products">검색하고 골라 보기</a>
+        </div>
+        <div class="grid" id="homeGrid"></div>
+      </div>
+
+      <div class="grade-band">
+        <div class="wrap block">
+          <h2>살수록 커지는 포인트</h2>
+          <p class="lead" id="gradeLead"></p>
+          <ol class="grade-list" id="gradeList"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 상품 목록 · 검색 · 분류 ========== -->
+    <section class="page wrap block" id="page-products" hidden>
+      <h1 id="listTitle">모든 꽃</h1>
+      <div class="filter" id="filter" role="group" aria-label="분류 고르기"></div>
+      <p class="muted" id="listCount" role="status"></p>
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- 아래 화면은 내용이 자주 바뀌어 script.js 가 안쪽을 채웁니다 -->
+    <section class="page wrap block" id="page-product" hidden></section>
+    <section class="page wrap block" id="page-cart" hidden></section>
+    <section class="page wrap block" id="page-checkout" hidden></section>
+    <section class="page wrap block" id="page-complete" hidden></section>
+    <section class="page wrap block" id="page-mypage" hidden></section>
+
+    <!-- ========== 로그인 ========== -->
+    <section class="page wrap block" id="page-login" hidden>
+      <div class="narrow">
+        <h1>로그인</h1>
+        <form class="form" id="loginForm" novalidate>
+          <label>이메일<input name="email" type="email" autocomplete="username"></label>
+          <label>비밀번호<input name="password" type="password" autocomplete="current-password"></label>
+          <p class="error" role="alert"></p>
+          <button class="btn btn-main btn-wide" type="submit">로그인</button>
+        </form>
+        <p class="switch">아직 회원이 아니신가요? <a href="#/signup">회원가입</a></p>
+      </div>
+    </section>
+
+    <!-- ========== 회원가입 ========== -->
+    <section class="page wrap block" id="page-signup" hidden>
+      <div class="narrow">
+        <h1>회원가입</h1>
+        <p class="lead" id="signupLead"></p>
+        <form class="form" id="signupForm" novalidate>
+          <label>이름<input name="name" type="text" autocomplete="name" maxlength="20"></label>
+          <label>이메일<input name="email" type="email" autocomplete="username" maxlength="60"></label>
+          <label>비밀번호 (8자 이상)<input name="password" type="password" autocomplete="new-password"></label>
+          <label>비밀번호 확인<input name="password2" type="password" autocomplete="new-password"></label>
+          <p class="notice">체험용 쇼핑몰입니다. 다른 곳에서 쓰는 비밀번호는 넣지 마세요. 가입 정보는 지금 쓰는 이 브라우저에만 저장됩니다.</p>
+          <p class="error" role="alert"></p>
+          <button class="btn btn-main btn-wide" type="submit">가입하기</button>
+        </form>
+        <p class="switch">이미 회원이신가요? <a href="#/login">로그인</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <strong>매일 향기와 함께</strong>
+      <p>교육용으로 만든 체험 쇼핑몰입니다. 실제 결제와 배송은 이루어지지 않습니다.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
